@@ -30,6 +30,7 @@ import { register } from 'swiper/element/bundle';
 import { CoreWait } from '@static/wait';
 import { CoreOpener } from '@static/opener';
 import { BackButtonPriority } from '@/core/constants';
+import { SplashScreen } from '@capacitor/splash-screen';
 
 register();
 
@@ -139,7 +140,7 @@ export class AppComponent implements OnInit, AfterViewInit {
             await CorePlatform.ready();
 
             this.logger.debug('Hide splash screen');
-            navigator.splashscreen?.hide();
+            SplashScreen.hide();
             this.setSystemUIColorsAfterSplash();
 
             // Now that the splash is hidden, the OS can display a prompt if it needs to ask the age.
