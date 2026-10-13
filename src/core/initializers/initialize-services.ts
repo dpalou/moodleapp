@@ -23,6 +23,7 @@ import { CoreUpdateManager } from '@services/update-manager';
 import { CoreTime } from '@static/time';
 import { CoreAnalytics } from '@services/analytics';
 import { CoreNativeDevice } from '@services/native/device';
+import { CoreAppBadge } from '@services/app-badge';
 
 /**
  * Initializes various core components asynchronously.
@@ -46,5 +47,6 @@ export default async function(): Promise<void> {
         // @todo Capacitor. Initialize CoreKeyboard when supported.
         // CoreKeyboard.initialize(),
         CoreAutoLogout.initialize(),
+        CoreAppBadge.initialize(),
     ]);
 }
