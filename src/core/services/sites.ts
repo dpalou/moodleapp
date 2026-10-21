@@ -614,39 +614,41 @@ export class CoreSitesProvider {
      *          it couldn't be requested).
      */
     async requestLocalNetworkAuthorization(siteUrl: string): Promise<boolean> {
-        if (!CorePlatform.isAndroid()) {
-            return true;
-        }
+        // @todo Capacitor MOBILE-5215
+        return true;
+        // if (!CorePlatform.isAndroid()) {
+        //     return true;
+        // }
 
-        try {
-            const diagnostic = await CoreNative.plugin('diagnostic')?.getInstance();
-            if (!diagnostic) {
-                return true;
-            }
+        // try {
+        //     const diagnostic = await CoreNative.plugin('diagnostic')?.getInstance();
+        //     if (!diagnostic) {
+        //         return true;
+        //     }
 
-            // Check the permission first, this avoids resolving the host if the permission is already granted or not needed.
-            const status = await diagnostic.getLocalNetworkAuthorizationStatus();
-            if (status === diagnostic.permissionStatus.granted) {
-                return true;
-            }
+        //     // Check the permission first, this avoids resolving the host if the permission is already granted or not needed.
+        //     const status = await diagnostic.getLocalNetworkAuthorizationStatus();
+        //     if (status === diagnostic.permissionStatus.granted) {
+        //         return true;
+        //     }
 
-            if (!await this.isLocalNetworkSite(siteUrl)) {
-                return true;
-            }
+        //     if (!await this.isLocalNetworkSite(siteUrl)) {
+        //         return true;
+        //     }
 
-            if (!this.localNetworkAuthorizationPromise) {
-                this.localNetworkAuthorizationPromise = diagnostic.requestLocalNetworkAuthorization().finally(() => {
-                    this.localNetworkAuthorizationPromise = undefined;
-                });
-            }
+        //     if (!this.localNetworkAuthorizationPromise) {
+        //         this.localNetworkAuthorizationPromise = diagnostic.requestLocalNetworkAuthorization().finally(() => {
+        //             this.localNetworkAuthorizationPromise = undefined;
+        //         });
+        //     }
 
-            return await this.localNetworkAuthorizationPromise === diagnostic.permissionStatus.granted;
-        } catch (error) {
-            // Cannot request the permission, try to connect anyway.
-            this.logger.error('Error requesting local network permission', error);
+        //     return await this.localNetworkAuthorizationPromise === diagnostic.permissionStatus.granted;
+        // } catch (error) {
+        //     // Cannot request the permission, try to connect anyway.
+        //     this.logger.error('Error requesting local network permission', error);
 
-            return true;
-        }
+        //     return true;
+        // }
     }
 
     /**
@@ -666,9 +668,12 @@ export class CoreSitesProvider {
             return false;
         }
 
-        const diagnostic = await CoreNative.plugin('diagnostic')?.getInstance();
+        return false;
 
-        return !!diagnostic && await CorePromiseUtils.ignoreErrors(diagnostic.isLocalNetworkHost(host), false);
+        // @todo Capacitor MOBILE-5215
+        // const diagnostic = await CoreNative.plugin('diagnostic')?.getInstance();
+
+        // return !!diagnostic && await CorePromiseUtils.ignoreErrors(diagnostic.isLocalNetworkHost(host), false);
     }
 
     /**
@@ -712,7 +717,8 @@ export class CoreSitesProvider {
                 {
                     text: Translate.instant('core.opensettings'),
                     handler: (): void => {
-                        CoreNative.plugin('diagnostic')?.switchToSettings();
+                        // @todo Capacitor MOBILE-5215
+                        // CoreNative.plugin('diagnostic')?.switchToSettings();
                     },
                 },
             ],

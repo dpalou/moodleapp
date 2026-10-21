@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { AgeCheck, AgeCheckResult } from 'cordova-plugin-moodleapp';
+// import { AgeCheck, AgeCheckResult } from 'cordova-plugin-moodleapp';
+// @todo Capacitor MOBILE-5200
+type AgeCheck = any; // eslint-disable-line @typescript-eslint/no-explicit-any
+type AgeCheckResult = any;  // eslint-disable-line @typescript-eslint/no-explicit-any
 
 /**
  * Mock for AgeCheck plugin. It always returns that the user isn't in a region with age restrictions.

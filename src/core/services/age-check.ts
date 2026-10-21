@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import { Injectable } from '@angular/core';
-import { AgeCheckResult } from 'cordova-plugin-moodleapp';
 
 import { CoreConstants, CoreTimeConstants } from '@/core/constants';
 import { CorePromisedValue } from '@classes/promised-value';
@@ -22,6 +21,8 @@ import { makeSingleton } from '@singletons';
 import { CoreLogger } from '@static/logger';
 import { CorePromiseUtils } from '@static/promise-utils';
 import { CoreText } from '@static/text';
+
+type AgeCheckResult = any;  // eslint-disable-line @typescript-eslint/no-explicit-any
 
 /**
  * Service to check the age range of the user using the OS APIs (Play Age Signals in Android, Declared Age Range in iOS).
@@ -131,7 +132,8 @@ export class CoreAgeCheckService {
         let nativeResult: AgeCheckResult | undefined;
 
         try {
-            nativeResult = await CoreNative.plugin('ageCheck')?.getAgeRange();
+            // @todo Capacitor MOBILE-5200
+            // nativeResult = await CoreNative.plugin('ageCheck')?.getAgeRange();
         } catch (error) {
             // Only log the error code, the error shouldn't contain any age information.
             this.logger.error(`Error getting the age range: ${typeof error?.code === 'string' ? error.code : 'unknown'}`);
