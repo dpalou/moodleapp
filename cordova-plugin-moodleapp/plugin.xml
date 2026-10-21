@@ -32,8 +32,7 @@
             </feature>
         </config-file>
 
-        <header-file src="src/ios/SecureStorage.h" />
-        <source-file src="src/ios/SecureStorage.m" />
+        <source-file src="src/ios/SecureStorage.swift" />
 
         <!-- DeclaredAgeRange is only available in iOS 26+, so it's weak linked. -->
         <config-file target="config.xml" parent="/*">
