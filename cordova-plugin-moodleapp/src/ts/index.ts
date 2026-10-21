@@ -13,12 +13,10 @@
 // limitations under the License.
 
 import { AgeCheck } from './plugins/AgeCheck';
-import { Diagnostic } from './plugins/Diagnostic';
 import { SecureStorage } from './plugins/SecureStorage';
 
 const api: MoodleAppPlugins = {
     secureStorage: new SecureStorage(),
-    diagnostic: new Diagnostic(),
     ageCheck: new AgeCheck(),
 };
 
