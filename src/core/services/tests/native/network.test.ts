@@ -16,7 +16,7 @@ import { TestBed } from '@angular/core/testing';
 import { mockSingleton } from '@/testing/utils';
 import { CoreConstants } from '@/core/constants';
 import { CoreConfig } from '@services/config';
-import { CoreNetwork, CoreNetworkConnectionType, CoreNetworkService } from '@services/network';
+import { CoreNetwork, CoreNetworkConnectionType, CoreNetworkService } from '@services/native/network';
 import { CorePlatform } from '@services/platform';
 
 describe('CoreNetwork', () => {

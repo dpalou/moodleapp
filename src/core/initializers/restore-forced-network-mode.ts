@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import { CoreConstants } from '@/core/constants';
-import { CoreNetwork } from '@services/network';
+import { CoreNetwork } from '@services/native/network';
 import { CoreToasts, ToastDuration } from '@services/overlays/toasts';
 import { CorePlatform } from '@services/platform';
 

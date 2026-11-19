@@ -35,9 +35,9 @@ import {
     CoreSiteInfoResponse,
     CoreSitePublicConfigResponse,
 } from '@classes/sites/unauthenticated-site';
-import { CoreOpener } from '@static/opener';
+import { CoreOpener } from '@services/native/opener';
 import { CorePlatform } from '@services/platform';
-import { CoreNetwork } from '@services/network';
+import { CoreNetwork } from '@services/native/network';
 import { CoreNative, CoreNativeService } from '@features/native/services/native';
 
 describe('CoreSitesProvider', () => {

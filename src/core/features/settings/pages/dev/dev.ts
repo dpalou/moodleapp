@@ -26,7 +26,7 @@ import { CoreConfig } from '@services/config';
 import { CoreEvents } from '@static/events';
 import { CoreFile } from '@services/native/file';
 import { CoreNavigator } from '@services/navigator';
-import { CoreNetwork, CoreNetworkConnectionType } from '@services/network';
+import { CoreNetwork, CoreNetworkConnectionType } from '@services/native/network';
 import { CorePlatform } from '@services/platform';
 import { CoreSites } from '@services/sites';
 import { CoreToasts, ToastDuration } from '@services/overlays/toasts';
