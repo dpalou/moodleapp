@@ -33,6 +33,12 @@ export class CoreKeyboardService {
         effect(() => {
             document.body.classList.toggle('keyboard-is-open', this.isKeyboardShown());
         });
+        effect(() => {
+            if (CorePlatform.isAndroid()) {
+                // In iOS this variable is set by the native code because the height notified in iOS is not reliable.
+                document.documentElement.style.setProperty('--keyboard-height', `${this.keyboardHeight()}px`);
+            }
+        });
     }
 
     /**
