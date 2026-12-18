@@ -615,6 +615,8 @@ export class CoreSitesProvider {
      */
     async requestLocalNetworkAuthorization(siteUrl: string): Promise<boolean> {
         // @todo Capacitor MOBILE-5215
+        void siteUrl;
+
         return true;
         // if (!CorePlatform.isAndroid()) {
         //     return true;

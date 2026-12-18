@@ -22,14 +22,26 @@ import { CorePlatform } from '@services/platform';
 describe('CoreNetwork', () => {
 
     let network: CoreNetworkService;
+    let navigator: Navigator | undefined;
 
-    beforeEach(() => {
+    beforeEach(async () => {
         mockSingleton(CorePlatform, { isMobile: () => false, isAndroid: () => false });
         // Use a new real instance: the default mocks wrap the injected one's signals with jest functions.
         network = TestBed.runInInjectionContext(() => new CoreNetworkService());
         CoreNetwork.setInstance(network);
+
+        // jsdom has no navigator.connection, so the Capacitor web plugin would report an unknown connection type.
+        navigator = window.navigator;
+        Object.defineProperty(window.navigator, 'connection', { value: { type: 'wifi' }, configurable: true });
+
+        await network.initialize();
         jest.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(true);
         network.setForceConnectionMode(undefined);
+    });
+
+    afterEach(() => {
+        // Restore the original navigator object in case it existed.
+        window.navigator = navigator as Navigator;
     });
 
     it('forces offline mode', () => {

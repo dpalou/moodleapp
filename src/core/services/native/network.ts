@@ -46,6 +46,7 @@ export class CoreNetworkService {
     protected connectStableObservable = new Subject<'connected'>();
     protected disconnectObservable = new Subject<'disconnected'>();
     protected forceConnectionMode?: CoreNetworkConnectionType;
+    protected lastStatus?: ConnectionStatus;
     protected connectStableTimeout?: number;
     protected readonly online = computed(() => this._connectionType() !== CoreNetworkConnectionType.OFFLINE);
     private readonly _connectionType = signal(CoreNetworkConnectionType.UNKNOWN);
@@ -141,7 +142,8 @@ export class CoreNetworkService {
     setForceConnectionMode(value?: CoreNetworkConnectionType): void {
         this.fireObservable = true;
         this.forceConnectionMode = value;
-        this.updateConnectionType();
+        // When clearning the forced connection mode, revert to the last known status.
+        this.updateConnectionType(value === undefined ? this.lastStatus : undefined);
     }
 
     /**
@@ -211,6 +213,10 @@ export class CoreNetworkService {
      * @param status Connection status.
      */
     protected updateConnectionType(status?: ConnectionStatus): void {
+        if (status) {
+            this.lastStatus = status;
+        }
+
         if (this.forceConnectionMode !== undefined) {
             this._connectionType.set(this.forceConnectionMode);
 

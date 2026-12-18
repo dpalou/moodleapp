@@ -20,7 +20,7 @@ import { CoreSite } from '@classes/sites/site';
 import { CoreDatabaseTable } from '@classes/database/database-table';
 import { SiteDBEntry } from '@services/database/sites';
 import { CoreDB } from '@services/native/db';
-import { CoreSiteInfoResponse } from '@classes/sites/unauthenticated-site';
+import { CoreSiteAgeRestrictionState, CoreSiteInfoResponse } from '@classes/sites/unauthenticated-site';
 import { SQLiteDB } from '@classes/native/sqlitedb';
 import { CoreConfig } from '@services/config';
 import { CorePromisedValue } from '@classes/promised-value';
@@ -78,7 +78,10 @@ describe('Site database lifecycle integration', () => {
         });
         mockSingleton(CoreDB, { databaseExists: jest.fn(async () => true) });
         mockSingleton(CoreSitesFactory, {
-            makeAuthenticatedSite: () => mock<CoreAuthenticatedSite>({ fetchSiteInfo: jest.fn(async () => info) }),
+            makeAuthenticatedSite: () => mock<CoreAuthenticatedSite>({
+                fetchSiteInfo: jest.fn(async () => info),
+                getAgeRestrictionState: jest.fn(async () => CoreSiteAgeRestrictionState.UNRESTRICTED),
+            }),
             makeSite: jest.fn(() => site),
         });
         jest.spyOn(provider, 'createSiteID').mockReturnValue(id);

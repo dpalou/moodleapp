@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// @todo Capacitor MOBILE-5200 Restore the tests below once the age check is migrated.
+it.todo('CoreAgeCheckService tests are pending the age check migration to Capacitor');
+
 // import { AgeCheckResult } from 'cordova-plugin-moodleapp';
 
 // import { CoreConstants, CoreTimeConstants } from '@/core/constants';
@@ -21,9 +24,8 @@
 // import { CorePlatform, CorePlatformService } from '@services/platform';
 // import { Subject } from 'rxjs';
 
-describe('CoreAgeCheckService', () => {
+// describe('CoreAgeCheckService', () => {
 
-    // @todo Capacitor MOBILE-5200
     // const STORAGE_NAME = 'range';
     // const NOT_REGULATED: AgeCheckResult = { regulated: false, status: 'unavailable', ageLower: null, ageUpper: null };
 
@@ -250,4 +252,4 @@ describe('CoreAgeCheckService', () => {
     //     expect(await service.getResult()).toEqual({ regulated: true, ageRange: { lower: 13, upper: 15 } });
     // });
 
-});
+// });

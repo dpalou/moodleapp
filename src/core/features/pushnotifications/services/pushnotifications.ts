@@ -625,6 +625,7 @@ export class CorePushNotificationsProvider {
     async registerDevice(onRegistered?: () => void): Promise<void> {
         try {
             // @todo Capacitor
+            void onRegistered;
             // Check if sound is enabled for notifications.
             // const options = await this.getOptions();
 
